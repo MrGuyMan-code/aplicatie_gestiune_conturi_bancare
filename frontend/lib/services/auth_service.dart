@@ -17,14 +17,25 @@ Future<Map<String, dynamic>?> login(String email, String password) async {
       body: jsonEncode({'email': email, 'password': password}),
     );
 
+    // --- AICI ADAUGĂ PRINT-URILE ---
+    print('=== LOGIN DEBUG ===');
+    print('Status: ${response.statusCode}');
+    print('Body: ${response.body}');
+    print('===================');
+
+
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
       if (data['token'] != null) {
         await _storage.write(key: 'jwt_token', value: data['token']);
+      }  
+      if (data['role'] != null) {
+        await _storage.write(key: 'user_role', value: data['role']);
       }
       return data; // succes
     } else {
       // Returnăm mesajul de eroare primit de la server
+        //return {'mesajEroare': response.body};
       return {'error': response.body};
     }
   } catch (e) {

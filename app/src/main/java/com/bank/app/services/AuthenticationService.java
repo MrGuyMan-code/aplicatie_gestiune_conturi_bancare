@@ -77,6 +77,6 @@ public class AuthenticationService {
                         acc.getAccountType()))
                 .collect(Collectors.toList());
 
-        return new LoginResponse(token, accountDtos);
+        return new LoginResponse(token, accountDtos, user.getRole());
     }
 }

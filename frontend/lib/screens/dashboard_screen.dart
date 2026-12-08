@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'login_screen.dart';
+import 'reports_screen.dart';
 import 'statement_screen.dart';
 import 'transfer_screen.dart';
 import 'transactions_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   final List<dynamic> accounts; // <--- Am adăugat câmpul pentru conturi
+  final String userRole;
 
-  const DashboardScreen({super.key, required this.accounts}); // <--- Cerem lista în constructor
+  const DashboardScreen({super.key, required this.accounts, required this.userRole}); // <--- Cerem lista în constructor
 
   @override
   State<DashboardScreen> createState() => _DashboardScreenState();
@@ -76,24 +78,25 @@ class _DashboardScreenState extends State<DashboardScreen> {
           const SizedBox(height: 10),
           
           // 1. CARUSELUL DE CARDURI
-          Container(
-            height: 250, 
-            padding: const EdgeInsets.symmetric(vertical: 20),
-            child: PageView.builder(
-              clipBehavior: Clip.none,
-              controller: _pageController,
-              itemCount: widget.accounts.length, // <--- Modificat aici
-              onPageChanged: (index) {
-                setState(() {
-                  _currentIndex = index;
-                });
-              },
-              itemBuilder: (context, index) {
-                final account = widget.accounts[index]; // <--- Modificat aici
-                return _buildBankCard(account);
-              },
+          if (widget.userRole != 'ADMIN')
+            Container(
+              height: 250, 
+              padding: const EdgeInsets.symmetric(vertical: 20),
+              child: PageView.builder(
+                clipBehavior: Clip.none,
+                controller: _pageController,
+                itemCount: widget.accounts.length, // <--- Modificat aici
+                onPageChanged: (index) {
+                  setState(() {
+                    _currentIndex = index;
+                  });
+                },
+                itemBuilder: (context, index) {
+                  final account = widget.accounts[index]; // <--- Modificat aici
+                  return _buildBankCard(account);
+                },
+              ),
             ),
-          ),
           
           const SizedBox(height: 10),
 
@@ -173,6 +176,22 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     }
                   },
                 ),
+                if (widget.userRole == 'ADMIN')
+                const SizedBox(height: 15),
+                if (widget.userRole == 'ADMIN')
+                  _buildActionButton(
+                    icon: Icons.bar_chart,
+                    label: 'Rapoarte',
+                    iconColor: Colors.purple,
+                    onTap: () {
+                      
+                      Navigator.push(
+                        context,
+                        
+                        MaterialPageRoute(builder: (context) => const ReportsScreen()),
+                      );
+                    },
+                  ),
               ],
             ),
           ),

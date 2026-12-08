@@ -60,7 +60,10 @@ class _LoginScreenState extends State<LoginScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(
-          builder: (context) => DashboardScreen(accounts: result['accounts']),
+          builder: (context) => DashboardScreen(
+            accounts: result['accounts'],
+            userRole: result['role'],
+            ),
         ),
       );
     } else {
@@ -71,7 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(
           content: Text(errorMessage),
           backgroundColor: Colors.red,
-          duration: const Duration(seconds: 4),
+          duration: const Duration(seconds: 3),
         ),
       );
     }

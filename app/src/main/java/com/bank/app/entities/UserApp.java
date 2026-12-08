@@ -37,6 +37,9 @@ public class UserApp {
 
     @Column(name = "updated_at", nullable = false)
     private LocalDateTime updatedAt;
+    
+    @Column(name = "role", nullable = false)
+    private String role;
 
     // Constructor gol (obligatoriu pentru JPA)
     public UserApp() {
@@ -72,4 +75,7 @@ public class UserApp {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+    
+    public String getRole() {return role;}
+    public void setRole(String role) {this.role = role;}
 }
